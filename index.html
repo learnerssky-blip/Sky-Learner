@@ -16,6 +16,23 @@ section{padding:76px 0}.section-head{display:flex;justify-content:space-between;
 footer{padding:35px 0;border-top:1px solid #ffffff14;color:#9eacbd;font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot strong{color:#f2f5f9}
 @media(max-width:800px){.links{display:none;position:absolute;top:76px;left:0;right:0;background:#081426;padding:18px 24px;flex-direction:column;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu{display:block}.navbtn{display:none}.hero{padding:65px 0}.hero-grid,.practice{grid-template-columns:1fr}.flight-card{display:none}.grid{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:1fr 1fr}.section-head{display:block}.section-head p{margin-top:8px}}
 @media(max-width:540px){.wrap{width:min(100% - 28px,1160px)}section{padding:56px 0}.grid{grid-template-columns:1fr}.features{grid-template-columns:1fr}.hero h1{font-size:44px}.cta{display:block;padding:25px}.cta .btn{margin-top:18px}.nav{height:68px}.links{top:68px}}
+
+.course{cursor:pointer}.course:focus{outline:2px solid var(--gold);outline-offset:3px}
+#course-room{display:none;background:#0a192b;border-block:1px solid #29415d}
+#course-room.active{display:block}
+.lesson-layout{display:grid;grid-template-columns:280px 1fr;gap:22px;align-items:start}
+.lesson-list,.lesson-content{background:#102743;border:1px solid var(--line);border-radius:15px;padding:18px}
+.lesson-list button{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:9px;color:#c4d0df;padding:11px;margin:3px 0}
+.lesson-list button.active,.lesson-list button:hover{background:#1b3857;color:var(--gold)}
+.lesson-content{min-height:360px;padding:clamp(20px,4vw,34px)}
+.lesson-content h3{font-size:26px;margin:8px 0 14px}
+.lesson-content h4{color:var(--gold);margin:24px 0 7px}
+.lesson-content p,.lesson-content li{color:#c1ccda}
+.lesson-content .keypoint{border-left:3px solid var(--gold);padding:12px 15px;background:#e8b95712;color:#f1dfb8;margin:18px 0;border-radius:0 9px 9px 0}
+.lesson-nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.lesson-nav button{background:var(--gold);border:0;border-radius:9px;padding:10px 14px;font-weight:800;color:#172033}
+.lesson-nav button:disabled{opacity:.4}
+@media(max-width:720px){.lesson-layout{grid-template-columns:1fr}.lesson-list{display:grid;grid-template-columns:1fr 1fr;gap:3px}.lesson-list button{font-size:13px}}
 </style>
 </head>
 <body>
@@ -23,19 +40,82 @@ footer{padding:35px 0;border-top:1px solid #ffffff14;color:#9eacbd;font-size:13p
 <main>
 <section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Your runway to the cockpit</div><h1>Learn with purpose.<br><span>Fly with confidence.</span></h1><p>A focused learning space for aspiring pilots preparing for DGCA CPL theory — built to make concepts clearer, revision smarter and practice more purposeful.</p><div class="actions"><a class="btn" href="#courses">Explore ground school</a><a class="btn secondary" href="#practice">Try a sample quiz</a></div><div class="hero-note">Independent learning resource · Free at launch · Built for aspiring pilots</div></div><div class="flight-card"><div class="top"><span>SKY-LEARNER / FLIGHT DECK</span><span>01 — 05</span></div><div class="compass"><div class="plane">✈</div></div><div class="coordinates"><span>KNOWLEDGE: ON</span><span>COURSE: CPL</span></div></div></div></section>
 <section id="courses"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Ground school</div><h2>Build your pilot knowledge.</h2></div><p>Explore the core theory areas and aircraft-specific learning. Course lessons are being developed and will expand progressively.</p></div><div class="grid">
-<article class="course"><div class="course-icon">🧭</div><h3>Air Navigation</h3><p>Navigation fundamentals, charts, instruments, flight planning and practical calculations.</p><div class="course-foot"><span>DGCA CPL subject</span><span class="tag">Coming soon</span></div></article>
+<article class="course" role="button" tabindex="0" data-open-course="navigation"><div class="course-icon">🧭</div><h3>Air Navigation</h3><p>Navigation fundamentals, charts, instruments, flight planning and practical calculations.</p><div class="course-foot"><span>DGCA CPL subject</span><span class="tag">Coming soon</span></div></article>
 <article class="course"><div class="course-icon">☁</div><h3>Aviation Meteorology</h3><p>Weather systems, atmosphere, clouds, hazards, reports and aviation forecasts.</p><div class="course-foot"><span>DGCA CPL subject</span><span class="tag">Coming soon</span></div></article>
 <article class="course"><div class="course-icon">⚖</div><h3>Air Regulations</h3><p>Rules of the air, licensing, operational requirements and essential aviation regulations.</p><div class="course-foot"><span>DGCA CPL subject</span><span class="tag">Coming soon</span></div></article>
 <article class="course"><div class="course-icon">⚙</div><h3>Technical General</h3><p>Aircraft systems, engines, aerodynamics, airframes and general aircraft knowledge.</p><div class="course-foot"><span>DGCA CPL subject</span><span class="tag">Coming soon</span></div></article>
 <article class="course"><div class="course-icon">🛩</div><h3>Technical Specific</h3><p>Aircraft-specific systems, limitations, procedures and knowledge — starting with Cessna 152.</p><div class="course-foot"><span>Aircraft courses</span><span class="tag">Cessna 152 first</span></div></article>
 <article class="course"><div class="course-icon">📚</div><h3>SPL &amp; Pilot Resources</h3><p>Supplementary study material, revision notes, glossaries and foundational aviation topics.</p><div class="course-foot"><span>Extra resources</span><span class="tag">Coming soon</span></div></article>
 </div></div></section>
+
+<section id="course-room"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">DGCA CPL ground school · Subject 01</div><h2>Air Navigation</h2></div><button class="smallbtn" id="close-course">← Back to subjects</button></div>
+<p style="color:var(--muted);margin-top:-12px;margin-bottom:24px">A structured foundation course. Work through the chapters in order, make your own notes and practise the concepts. This is independent study material, not an official DGCA publication.</p>
+<div class="lesson-layout"><aside class="lesson-list" id="lesson-list" aria-label="Air Navigation chapters"></aside><article class="lesson-content"><div class="eyebrow" id="lesson-kicker">CHAPTER 1</div><h3 id="lesson-title"></h3><div id="lesson-body"></div><div class="lesson-nav"><button id="lesson-prev">← Previous</button><button id="lesson-next">Next chapter →</button></div></article></div>
+</div></section>
 <section class="band" id="method"><div class="wrap"><div class="section-head"><div><div class="eyebrow">A better way to prepare</div><h2>Study. Understand. Practise.</h2></div><p>Designed around learning the concept first, then checking your understanding with questions and mock practice.</p></div><div class="features"><div class="feature"><div class="symbol">01 /</div><b>Clear explanations</b><p>Structured lessons, worked examples and diagrams that make difficult topics easier to approach.</p></div><div class="feature"><div class="symbol">02 /</div><b>Chapter-wise practice</b><p>Question banks organised by subject and topic, with explanations to reinforce learning.</p></div><div class="feature"><div class="symbol">03 /</div><b>Mock examinations</b><p>Timed practice sets to help build confidence, improve recall and identify topics to revisit.</p></div></div></div></section>
 <section id="practice"><div class="wrap practice"><div><div class="eyebrow">Try it now</div><h2 style="font-size:clamp(30px,4vw,42px);line-height:1.1;margin:10px 0">A little practice goes a long way.</h2><p style="color:var(--muted)">Try this short sample quiz. Select an answer to get instant feedback. This is a learning demo, not an official DGCA question paper.</p><button class="btn" id="mock">Generate 5-question mock ↗</button><p style="font-size:12px;color:#8193a8">Sample questions only · No login required</p></div><div class="practice-panel"><div style="display:flex;justify-content:space-between;color:var(--gold);font-size:12px;font-weight:800"><span id="quizlabel">SAMPLE QUESTION</span><span id="count">1 / 5</span></div><div class="question" id="question">Which instrument indicates the aircraft's rate of turn?</div><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite">Choose the best answer.</div><div class="quiz-controls"><button class="smallbtn" id="restart">Restart</button><button class="smallbtn" id="next" disabled>Next question →</button></div></div></div></section>
 <section><div class="wrap"><div class="cta"><div><h2>Your aviation journey starts here.</h2><p>Keep learning. Keep asking questions. Keep moving towards the cockpit.</p></div><a class="btn" href="#courses">Explore SKY-LEARNER ↑</a></div></div></section>
 </main>
 <footer><div class="wrap foot"><div><strong>SKY-LEARNER</strong> — For Next Gen Pilots<br>Independent aviation learning platform.</div><div>Educational resource only. Not affiliated with DGCA or any flying school.<br>© <span id="year"></span> SKY-LEARNER</div></div></footer>
 <script>
+
+const navigationLessons = [
+{title:"Introduction to Air Navigation",body:`
+<p>Air navigation is the process of determining an aircraft's position and guiding it safely along a planned route to a destination. It combines direction, distance, time, speed, charts, instruments, radio aids and continuous position awareness.</p>
+<h4>What a pilot needs to know</h4><ul><li><b>Where am I?</b> Establish the aircraft's present position.</li><li><b>Where do I want to go?</b> Identify the destination and route.</li><li><b>How will I get there?</b> Select headings, altitudes, waypoints and navigation methods.</li><li><b>Am I still on track?</b> Monitor progress and correct deviations.</li></ul>
+<div class="keypoint">Navigation is not simply following a line on a chart. It is a continuous cycle of planning, checking, correcting and reassessing.</div>
+<h4>Main forms of navigation</h4><p><b>Visual navigation:</b> using visible ground features and landmarks. <b>Dead reckoning:</b> calculating position from a known position using direction, speed and elapsed time. <b>Radio navigation:</b> using signals from ground-based navigation aids. <b>Satellite navigation:</b> using satellite-derived position information, subject to equipment approval and operational requirements.</p>
+<h4>Core quantities</h4><p>Direction is expressed as an angle; distance is commonly measured in nautical miles; speed in aviation is commonly expressed in knots; and time is usually recorded in hours and minutes or UTC.</p>`},
+{title:"The Earth and Its Coordinates",body:`
+<p>To describe a position consistently, aviation uses a coordinate system based on latitude and longitude. The Earth is treated as approximately spherical for many basic navigation calculations, although more precise geodetic models are used where required.</p>
+<h4>Latitude</h4><p>Latitude is the angular distance of a point north or south of the Equator, measured from 0° to 90° North or South. Lines of latitude run east–west and are parallel to the Equator.</p>
+<h4>Longitude</h4><p>Longitude is the angular distance east or west of the Greenwich meridian, measured from 0° to 180° East or West. Meridians run from pole to pole.</p>
+<div class="keypoint">One minute of latitude is approximately one nautical mile. This is the basis of the nautical mile's relationship to the Earth's geometry.</div>
+<h4>Degrees and minutes</h4><p>One degree contains 60 minutes (60′), and one minute contains 60 seconds (60″). A position may be written in degrees and decimal minutes, or degrees, minutes and seconds. Always read the chart's stated format carefully.</p>
+<h4>Great circles and small circles</h4><p>A great circle is a circle on the Earth's surface whose plane passes through the Earth's centre. The Equator and all meridians are great circles. Other parallels of latitude are small circles. The shortest surface route between two points on an ideal sphere follows a great-circle arc.</p>`},
+{title:"Direction, Bearings and Variation",body:`
+<p>A direction is an angle measured clockwise from a reference direction. In aviation, headings and bearings are commonly expressed in degrees from 000° through 359°.</p>
+<h4>True and magnetic direction</h4><p><b>True north</b> points toward the geographic North Pole. <b>Magnetic north</b> is the direction indicated by a freely suspended magnetic compass. The angular difference between them at a location is magnetic variation, also called declination.</p>
+<h4>Variation and deviation</h4><p>Variation is caused by the Earth's magnetic field and changes with location and time. Deviation is the error introduced by magnetic influences within the aircraft and its equipment. Compass deviation is normally addressed using the aircraft's compass correction information.</p>
+<div class="keypoint">Do not treat variation and deviation as interchangeable: variation is geographic; deviation is aircraft-related.</div>
+<h4>Compass, magnetic and true references</h4><p>Navigation problems may provide true direction, variation, deviation or compass information. Identify the reference for every value before applying a correction. Follow the sign convention and conversion sequence taught in the applicable syllabus and aircraft documentation.</p>
+<h4>Bearings</h4><p>A bearing describes the direction of an object or position from a reference point. A relative bearing is measured from the aircraft's nose; an absolute bearing is measured from a north reference. State clearly which reference is being used.</p>`},
+{title:"Time, Distance and Speed",body:`
+<p>Time, distance and speed are linked by the basic relationship:</p><div class="keypoint"><b>Distance = Speed × Time</b><br>Speed = Distance ÷ Time<br>Time = Distance ÷ Speed</div>
+<p>When distance is in nautical miles and speed is in knots (nautical miles per hour), time is obtained in hours.</p>
+<h4>Example</h4><p>An aircraft travels 120 NM at a groundspeed of 120 kt in still air. Time = 120 ÷ 120 = 1 hour. For a 30-minute flight at 120 kt, distance = 120 × 0.5 = 60 NM.</p>
+<h4>Unit awareness</h4><p>One knot is one nautical mile per hour. Do not mix statute miles, kilometres, knots and kilometres per hour without converting units first. Keep units alongside every calculation to catch mistakes.</p>
+<h4>Elapsed time</h4><p>For flight planning, distinguish elapsed time from clock time. When crossing time zones or recording operational times, use the time standard required by the applicable procedures; aviation operational documentation commonly uses UTC.</p>`},
+{title:"Charts and Route Preparation",body:`
+<p>Aeronautical charts present information needed to plan and conduct a flight. The chart type and scale determine which information is shown and how distances are measured.</p>
+<h4>Read the chart before using it</h4><ul><li>Check chart title, edition and effective date.</li><li>Read the legend and symbols.</li><li>Identify scale, projection and units.</li><li>Review terrain, obstacles, controlled airspace and restricted or prohibited areas.</li><li>Check aerodromes, navigation aids and communication information.</li></ul>
+<h4>Scale and distance</h4><p>A chart scale relates a measured chart distance to a real-world distance. Use the chart's stated scale or latitude scale as appropriate to that chart. Do not assume every chart uses the same projection or measurement method.</p>
+<div class="keypoint">Use current, approved aeronautical information for real flight planning. A learning website must never replace current charts, NOTAMs, AIP information or instructor guidance.</div>
+<h4>Route selection</h4><p>A route should account for airspace, terrain and obstacle clearance, weather, aircraft performance, fuel, alternates, navigation coverage and applicable operating rules. A straight line on a map is not automatically a safe or permitted route.</p>`},
+{title:"Wind, Track and Heading",body:`
+<p>Wind affects an aircraft's movement over the ground. The aircraft points along its heading, but its actual path over the ground is its track. Wind can cause the track to differ from the heading.</p>
+<h4>Key terms</h4><ul><li><b>Heading:</b> direction the aircraft's nose points.</li><li><b>Track:</b> direction of the aircraft's path over the ground.</li><li><b>Drift:</b> angular difference caused by wind between heading and track.</li><li><b>Groundspeed:</b> aircraft speed relative to the ground.</li><li><b>Air speed:</b> speed relative to the surrounding air mass, as defined by the relevant airspeed indication.</li></ul>
+<h4>Wind components</h4><p>A headwind component reduces groundspeed; a tailwind component increases groundspeed. A crosswind component tends to displace the aircraft sideways from its intended track.</p>
+<div class="keypoint">To maintain a desired track in a crosswind, the pilot generally applies a wind-correction angle into the wind. The required correction depends on wind strength, aircraft speed and geometry.</div>
+<h4>Wind triangle</h4><p>The wind triangle is a vector relationship between the aircraft's velocity through the air, the wind velocity and the resulting velocity over the ground. Solving it gives the heading required to achieve a desired track and the resulting groundspeed. Draw and label the vectors before calculating; never confuse wind direction (the direction from which wind blows) with the direction toward which it moves.</p>`},
+{title:"Review and Knowledge Check",body:`
+<p>Use this review to check whether you can explain the core terms before moving to more advanced navigation calculations.</p>
+<h4>Key ideas to remember</h4><ul><li>Latitude is measured north or south of the Equator; longitude east or west of Greenwich.</li><li>One minute of latitude is approximately one nautical mile.</li><li>Variation is geographic; deviation is caused by magnetic influences in the aircraft.</li><li>Distance = speed × time, with consistent units.</li><li>Heading is where the nose points; track is the path over the ground.</li><li>Wind affects both track and groundspeed.</li></ul>
+<div class="keypoint">Next learning stage: more detailed chart work, dead-reckoning calculations, wind-triangle problems, radio navigation and flight-planning exercises.</div>
+<h4>Self-check</h4><p>Before finishing, try explaining each key idea aloud and solve at least one distance–speed–time example with units shown. The question bank and expanded worked examples will be added in subsequent course updates.</p>`}
+];
+let lessonIndex=0;
+function showLesson(n){lessonIndex=Math.max(0,Math.min(n,navigationLessons.length-1));const lesson=navigationLessons[lessonIndex];$("lesson-kicker").textContent="CHAPTER "+(lessonIndex+1)+" OF "+navigationLessons.length;$("lesson-title").textContent=lesson.title;$("lesson-body").innerHTML=lesson.body;$("lesson-prev").disabled=lessonIndex===0;$("lesson-next").disabled=lessonIndex===navigationLessons.length-1;[...$("lesson-list").children].forEach((b,i)=>b.classList.toggle("active",i===lessonIndex));}
+function openNavigation(){ $("course-room").classList.add("active");$("course-room").scrollIntoView({behavior:"smooth"}); }
+$("lesson-list").innerHTML=navigationLessons.map((l,i)=>'<button type="button" data-lesson="'+i+'">'+(i+1)+'. '+l.title+'</button>').join("");
+$("lesson-list").addEventListener("click",e=>{const b=e.target.closest("[data-lesson]");if(b)showLesson(Number(b.dataset.lesson));});
+$("lesson-prev").onclick=()=>showLesson(lessonIndex-1);$("lesson-next").onclick=()=>showLesson(lessonIndex+1);
+$("close-course").onclick=()=>{$("course-room").classList.remove("active");$("courses").scrollIntoView({behavior:"smooth"});};
+document.querySelector('[data-open-course="navigation"]').onclick=openNavigation;
+document.querySelector('[data-open-course="navigation"]').onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openNavigation();}};
+showLesson(0);
+
 const bank=[
 {q:"Which instrument indicates the aircraft's rate of turn?",a:["Altimeter","Turn coordinator","Airspeed indicator","Vertical speed indicator"],c:1,e:"The turn coordinator indicates the direction and rate of turn, and also gives an indication of coordination."},
 {q:"What does QNH provide when set on the altimeter?",a:["Height above the runway threshold","Altitude above mean sea level","Pressure altitude","Density altitude"],c:1,e:"QNH is the altimeter setting that makes the instrument indicate altitude above mean sea level when on the ground."},
