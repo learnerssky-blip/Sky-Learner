@@ -154,7 +154,20 @@
         localStorage.setItem(feedbackKey, feedbackEnabled ? "on" : "off");
       } catch (error) {}
     });
-    getControls().appendChild(button);
+    const footer = document.querySelector("footer");
+    if (footer) {
+      let dock = footer.querySelector(".sky-sound-dock");
+      if (!dock) {
+        dock = document.createElement("div");
+        dock.className = "sky-sound-dock";
+        dock.setAttribute("aria-label", "Sound settings");
+        footer.appendChild(dock);
+      }
+      dock.appendChild(button);
+    } else {
+      button.classList.add("sky-sound-floating-fallback");
+      document.body.appendChild(button);
+    }
     updateFeedbackButton();
   };
 

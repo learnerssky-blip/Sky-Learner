@@ -287,70 +287,14 @@ button,.btn,.smallbtn,input,select,textarea,footer {
 }
 
 
-/* Original-size theme control with a compact sound toggle beside it. */
-#sky-controls.sky-controls {
-  position:fixed!important;
-  top:calc(env(safe-area-inset-top,0px) + 14px)!important;
-  right:18px!important;
-  z-index:100000!important;
-  display:flex!important;
-  flex-direction:row!important;
-  align-items:center!important;
-  justify-content:flex-end!important;
-  gap:8px!important;
-  width:max-content!important;
-  max-width:calc(100vw - 28px)!important;
-  pointer-events:none!important;
-}
-#sky-controls > button {
-  position:relative!important;
-  inset:auto!important;
-  top:auto!important;
-  right:auto!important;
-  bottom:auto!important;
-  left:auto!important;
-  flex:0 0 auto!important;
-  pointer-events:auto!important;
-}
-#sky-controls #sky-sound-toggle {
-  order:0!important;
-  width:28px!important;
-  min-width:28px!important;
-  height:28px!important;
-  min-height:28px!important;
-  padding:0!important;
-  border-radius:50%!important;
-}
-#sky-controls #sky-sound-toggle svg {width:13px!important;height:13px!important}
-#sky-controls #sky-theme-toggle {
-  order:1!important;
-  min-height:42px!important;
-  padding:9px 15px!important;
-  font-size:12px!important;
-}
-@media(max-width:800px) {
-  #sky-controls.sky-controls {
-    right:64px!important;
-    top:calc(env(safe-area-inset-top,0px) + 14px)!important;
-    gap:7px!important;
-  }
-  #sky-controls #sky-theme-toggle {
-    min-height:40px!important;
-    padding:8px 12px!important;
-    font-size:11px!important;
-  }
-  #sky-controls #sky-sound-toggle {
-    width:27px!important;
-    min-width:27px!important;
-    height:27px!important;
-    min-height:27px!important;
-  }
-  #sky-controls #sky-sound-toggle svg {width:13px!important;height:13px!important}
-}
-@media(max-width:380px) {
-  #sky-controls.sky-controls {right:60px!important;gap:5px!important}
-  #sky-controls #sky-theme-toggle {padding:7px 9px!important;font-size:10px!important}
-  #sky-controls #sky-sound-toggle {
-    width:26px!important;min-width:26px!important;height:26px!important;min-height:26px!important;
-  }
-}
+/* Footer sound control, visually separate from the top theme switch. */
+.sky-sound-dock{display:flex;justify-content:flex-end;align-items:center;width:100%;box-sizing:border-box;padding:14px clamp(16px,4vw,32px) 8px}
+#sky-sound-toggle{position:static!important;inset:auto!important;width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important;padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;border:1px solid rgba(224,177,83,.55)!important;border-radius:50%!important;background:linear-gradient(145deg,rgba(18,42,70,.97),rgba(7,20,38,.98))!important;color:#f8e7bd!important;box-shadow:0 5px 18px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.10)!important;cursor:pointer!important;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important}
+#sky-sound-toggle svg{width:16px!important;height:16px!important;stroke:currentColor}
+#sky-sound-toggle:hover{transform:translateY(-2px)!important;border-color:rgba(232,185,87,.9)!important}
+#sky-sound-toggle:active{transform:scale(.95)!important}
+#sky-sound-toggle:focus-visible{outline:3px solid rgba(232,185,87,.55)!important;outline-offset:3px!important}
+:root[data-theme="light"] #sky-sound-toggle{background:linear-gradient(145deg,#fff,#edf2f8)!important;color:#17304d!important;border-color:#d7b66f!important;box-shadow:0 5px 18px rgba(30,52,78,.12),inset 0 1px 0 #fff!important}
+#sky-sound-toggle.sky-sound-floating-fallback{position:fixed!important;right:18px!important;bottom:18px!important;z-index:99999!important}
+@media(max-width:600px){.sky-sound-dock{padding:12px 16px 8px}}
+@media(prefers-reduced-motion:reduce){#sky-sound-toggle{transition:none!important}}
