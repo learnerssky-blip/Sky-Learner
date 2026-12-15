@@ -82,36 +82,50 @@
       : "Interaction sounds and vibration: off");
   };
 
+  // A soft, rounded water-drop tone with a gentle multi-tap spatial echo.
   const playDroplet = () => {
     try {
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       if (!AudioContextClass) return;
       if (!audioContext) audioContext = new AudioContextClass();
       if (audioContext.state === "suspended") audioContext.resume();
-
       const now = audioContext.currentTime;
-      const oscillator = audioContext.createOscillator();
-      const volume = audioContext.createGain();
-      const echo = audioContext.createDelay(0.3);
-      const echoVolume = audioContext.createGain();
+      const master = audioContext.createGain();
+      master.gain.setValueAtTime(0.72, now);
+      master.connect(audioContext.destination);
 
-      oscillator.type = "sine";
-      oscillator.frequency.setValueAtTime(1320, now);
-      oscillator.frequency.exponentialRampToValueAtTime(610, now + 0.13);
-      volume.gain.setValueAtTime(0.0001, now);
-      volume.gain.exponentialRampToValueAtTime(0.032, now + 0.009);
-      volume.gain.exponentialRampToValueAtTime(0.0001, now + 0.19);
-      echo.delayTime.setValueAtTime(0.085, now);
-      echoVolume.gain.setValueAtTime(0.13, now);
+      // Soft liquid/glass resonances: rounded onset, descending pitch, no sharp transient.
+      [[920,410,0.20,0.030],[1380,640,0.15,0.014]].forEach(([from,to,duration,level]) => {
+        const tone=audioContext.createOscillator(), envelope=audioContext.createGain();
+        tone.type="sine";
+        tone.frequency.setValueAtTime(from,now);
+        tone.frequency.exponentialRampToValueAtTime(to,now+duration);
+        envelope.gain.setValueAtTime(0.0001,now);
+        envelope.gain.exponentialRampToValueAtTime(level,now+0.012);
+        envelope.gain.exponentialRampToValueAtTime(0.0001,now+duration+0.12);
+        tone.connect(envelope); envelope.connect(master);
+        tone.start(now); tone.stop(now+duration+0.14);
+      });
 
-      oscillator.connect(volume);
-      volume.connect(audioContext.destination);
-      oscillator.connect(echo);
-      echo.connect(echoVolume);
-      echoVolume.connect(audioContext.destination);
-      oscillator.start(now);
-      oscillator.stop(now + 0.2);
-    } catch (error) {
+      // Quiet filtered water texture, kept well below the resonant tone.
+      const buffer=audioContext.createBuffer(1,Math.floor(audioContext.sampleRate*0.035),audioContext.sampleRate);
+      const samples=buffer.getChannelData(0);
+      for(let i=0;i<samples.length;i++) samples[i]=(Math.random()*2-1)*(1-i/samples.length);
+      const texture=audioContext.createBufferSource(), filter=audioContext.createBiquadFilter(), textureGain=audioContext.createGain();
+      filter.type="lowpass"; filter.frequency.setValueAtTime(1700,now);
+      textureGain.gain.setValueAtTime(0.0001,now);
+      textureGain.gain.linearRampToValueAtTime(0.006,now+0.004);
+      textureGain.gain.exponentialRampToValueAtTime(0.0001,now+0.045);
+      texture.buffer=buffer; texture.connect(filter); filter.connect(textureGain); textureGain.connect(master); texture.start(now);
+
+      // Three restrained reflections give the droplet a spacious, soft echo.
+      [[0.105,0.17],[0.235,0.095],[0.405,0.045]].forEach(([delayTime,level]) => {
+        const delay=audioContext.createDelay(0.6), reflection=audioContext.createGain();
+        delay.delayTime.setValueAtTime(delayTime,now);
+        reflection.gain.setValueAtTime(level,now);
+        master.connect(delay); delay.connect(reflection); reflection.connect(audioContext.destination);
+      });
+    } catch(error) {
       // Audio is optional; unsupported or blocked audio must never interrupt the page.
     }
   };
@@ -145,7 +159,7 @@
     playDroplet();
     // Vibration is supported by some mobile browsers (notably not iOS Safari).
     try {
-      if (navigator.vibrate) navigator.vibrate(8);
+      if (navigator.vibrate) navigator.vibrate(6);
     } catch (error) {}
   }, true);
 
