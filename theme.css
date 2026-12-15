@@ -240,3 +240,48 @@ button,.btn,.smallbtn,input,select,textarea,footer {
     right:64px !important;
   }
 }
+
+
+/* Premium interaction sound control — paired with the existing theme switch. */
+#sky-sound-toggle {
+  position:fixed !important;
+  top:calc(env(safe-area-inset-top, 0px) + 14px) !important;
+  right:132px !important;
+  z-index:99999 !important;
+  width:42px !important;
+  min-width:42px !important;
+  height:42px !important;
+  min-height:42px !important;
+  padding:0 !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  border:1px solid rgba(224,177,83,.48) !important;
+  border-radius:50% !important;
+  background:linear-gradient(145deg,rgba(18,42,70,.97),rgba(7,20,38,.98)) !important;
+  color:#f8e7bd !important;
+  box-shadow:0 7px 24px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.10) !important;
+  backdrop-filter:blur(14px) saturate(145%) !important;
+  -webkit-backdrop-filter:blur(14px) saturate(145%) !important;
+  cursor:pointer !important;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease !important;
+}
+#sky-sound-toggle svg { width:17px;height:17px;stroke:currentColor; }
+#sky-sound-toggle:hover { transform:translateY(-2px) !important;border-color:rgba(232,185,87,.82) !important; }
+#sky-sound-toggle:active { transform:scale(.95) !important; }
+#sky-sound-toggle:focus-visible { outline:3px solid rgba(232,185,87,.55) !important;outline-offset:3px !important; }
+:root[data-theme="light"] #sky-sound-toggle {
+  background:linear-gradient(145deg,#fff,#edf2f8) !important;
+  color:#17304d !important;
+  border-color:#d7b66f !important;
+  box-shadow:0 7px 24px rgba(30,52,78,.14),inset 0 1px 0 #fff !important;
+}
+@media(max-width:800px) {
+  #sky-sound-toggle {
+    top:calc(env(safe-area-inset-top, 0px) + 14px) !important;
+    right:12px !important;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  #sky-sound-toggle { transition:none !important; }
+}
