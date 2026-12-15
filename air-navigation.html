@@ -7,7 +7,7 @@ const chapterParam=new URLSearchParams(location.search).get('chapter');
 let current=chapterParam?Math.max(0,Math.min(29,Number(chapterParam)-1)):0;
 const storageKey='skyNavBook10_30_v2';
 const shared=JSON.parse(localStorage.getItem('skyLearnerProgress')||'{}');
-let done=JSON.parse(localStorage.getItem(storageKey)||'null')||shared.nav||[];
+let done=(JSON.parse(localStorage.getItem(storageKey)||'null')||shared.nav||[]).map(n=>Number(n)+1).filter((n,i,a)=>Number.isInteger(n)&&n>=1&&n<=30&&a.indexOf(n)===i);
 const priorityFor=n=>[1,2,3,4,5,6,7,8,9,11,12,13,14,18,19,21,25,26,27,28,29].includes(n)?'Important':([15,16,17,20,22,23,24].includes(n)?'Moderate':'Easy');
 function renderProgress(){const count=done.length;$('progressText').textContent=count+' of '+modules.length+' chapters completed';$('progressFill').style.width=(count/modules.length*100)+'%';document.querySelectorAll('.chapter').forEach((el,i)=>el.classList.toggle('done',done.includes(i+1)));}
 function renderList(){$('chapterList').innerHTML=modules.map((m,i)=>'<a class="chapter" href="air-navigation.html?chapter='+(i+1)+'" data-index="'+i+'">'+String(i+1).padStart(2,'0')+'. '+m.title+' <span class="priority '+priorityFor(i+1)+'">'+priorityFor(i+1)+'</span></a>').join('');$('chapterSelect').innerHTML=modules.map((m,i)=>'<option value="'+i+'">Chapter '+(i+1)+': '+m.title+'</option>').join('');}
