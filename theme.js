@@ -131,16 +131,18 @@
   };
 
   // A restrained glass-like two-note chime: fixed tone, fixed level, no random samples or echo tails.
-  const playInterfaceSound = async () => {
+  const playInterfaceSound = () => {
     try {
       if (!feedbackEnabled || !ensureAudio()) return;
       const nowMs = performance.now();
       if (nowMs - lastSoundAt < 85) return;
       lastSoundAt = nowMs;
 
-      if (audioContext.state === "suspended") await audioContext.resume();
-      if (!feedbackEnabled || audioContext.state !== "running") return;
-
+      // Resume directly inside the original tap gesture, without waiting before scheduling audio.
+      if (audioContext.state === "suspended") {
+        const resume = audioContext.resume();
+        if (resume && typeof resume.catch === "function") resume.catch(() => {});
+      }
       stopCurrentVoice(0.035);
       const now = audioContext.currentTime;
       const voiceGain = audioContext.createGain();
@@ -214,17 +216,27 @@
     updateFeedbackButton();
   };
 
-  // Capture all normal controls and common custom quiz/chapter options consistently.
+  // Capture every interactive surface, including subject cards and nested card content.
   document.addEventListener("click", (event) => {
-    const target = event.target instanceof Element ? event.target : event.target.parentElement;
+    const target = event.target instanceof Element ? event.target : event.target && event.target.parentElement;
     if (!target || target.closest("#sky-sound-toggle,[data-sky-silent]")) return;
     const control = target.closest(
-      'a,button,input,select,textarea,summary,label,[role="button"],[onclick],.option,.answer,.chapter,.course,.filter,.tab'
+      'a,button,input,select,textarea,summary,label,[role="button"],[role="link"],[onclick],[tabindex]:not([tabindex="-1"]),.option,.answer,.chapter,.course,.filter,.tab'
     );
     if (!control || control.disabled || control.getAttribute("aria-disabled") === "true") return;
     if (!feedbackEnabled) return;
 
     playInterfaceSound();
+    // Give same-tab link navigation a brief moment so the tap chime is not cut off.
+    // Preserve modified clicks, downloads and new-tab behaviour.
+    if (control instanceof HTMLAnchorElement && control.href &&
+        !control.hasAttribute("download") && (!control.target || control.target === "_self") &&
+        !event.defaultPrevented && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey &&
+        event.button === 0) {
+      event.preventDefault();
+      const destination = control.href;
+      window.setTimeout(() => { window.location.assign(destination); }, 135);
+    }
     // Vibration is supported by some mobile browsers (notably not iOS Safari).
     try {
       if (navigator.vibrate) navigator.vibrate(6);
