@@ -191,6 +191,7 @@
     button.type = "button";
     button.addEventListener("click", () => {
       feedbackEnabled = !feedbackEnabled;
+      if (!feedbackEnabled) stopCurrentVoice(0.012);
       updateFeedbackButton();
       try {
         localStorage.setItem(feedbackKey, feedbackEnabled ? "on" : "off");
@@ -223,7 +224,7 @@
     if (!control || control.disabled || control.getAttribute("aria-disabled") === "true") return;
     if (!feedbackEnabled) return;
 
-    playDroplet();
+    playInterfaceSound();
     // Vibration is supported by some mobile browsers (notably not iOS Safari).
     try {
       if (navigator.vibrate) navigator.vibrate(6);
