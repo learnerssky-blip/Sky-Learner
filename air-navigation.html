@@ -29,5 +29,5 @@ document.getElementById("midNext").onclick=()=>{if(midIndex<midCourseQuestions.l
 document.getElementById("midRetry").onclick=()=>{midIndex=0;midScore=0;drawMid();};
 const originalRender=render;
 render=function(){originalRender();document.getElementById("midCourseSection").hidden=current!==20;};
-document.getElementById("year").textContent=new Date().getFullYear();if(chapterParam){const nav=document.createElement("div");nav.className="single-nav";nav.innerHTML="<a href=\"air-navigation-course.html\">← All chapters</a> <a href=\"air-navigation-bank-"+String(current+1).padStart(2,"0")+".html\">Chapter question bank →</a>";document.querySelector(".lesson").insertBefore(nav,document.querySelector(".lesson").firstChild);}render();drawMid();
+document.getElementById("year").textContent=new Date().getFullYear();if(chapterParam){const nav=document.createElement("div");nav.className="single-nav";nav.innerHTML="<a href=\"air-navigation-course.html\">← Air Navigation dashboard</a>";document.querySelector(".lesson").insertBefore(nav,document.querySelector(".lesson").firstChild);}render();drawMid();
 </script></body></html>
