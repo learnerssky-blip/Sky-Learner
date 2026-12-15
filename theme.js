@@ -80,6 +80,9 @@
     off: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="m16 9 5 6m0-6-5 6"></path></svg>'
   };
   let audioContext = null;
+  let audioMaster = null;
+  let currentVoice = null;
+  let lastSoundAt = 0;
 
   const updateFeedbackButton = () => {
     const button = document.getElementById("sky-sound-toggle");
@@ -94,50 +97,89 @@
       : "Interaction sounds and vibration: off");
   };
 
-  // A soft, rounded water-drop tone with a gentle multi-tap spatial echo.
-  const playDroplet = () => {
+  const stopCurrentVoice = (fadeSeconds = 0.025) => {
+    if (!audioContext || !currentVoice) return;
+    const voice = currentVoice;
+    currentVoice = null;
+    const now = audioContext.currentTime;
     try {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return;
-      if (!audioContext) audioContext = new AudioContextClass();
-      if (audioContext.state === "suspended") audioContext.resume();
+      voice.gain.gain.cancelScheduledValues(now);
+      voice.gain.gain.setTargetAtTime(0.0001, now, fadeSeconds / 3);
+      voice.sources.forEach(source => {
+        try { source.stop(now + fadeSeconds * 4); } catch (error) {}
+      });
+    } catch (error) {}
+  };
+
+  const ensureAudio = () => {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return false;
+    if (!audioContext) {
+      audioContext = new AudioContextClass();
+      const compressor = audioContext.createDynamicsCompressor();
+      compressor.threshold.setValueAtTime(-18, audioContext.currentTime);
+      compressor.knee.setValueAtTime(12, audioContext.currentTime);
+      compressor.ratio.setValueAtTime(3, audioContext.currentTime);
+      compressor.attack.setValueAtTime(0.004, audioContext.currentTime);
+      compressor.release.setValueAtTime(0.16, audioContext.currentTime);
+      audioMaster = audioContext.createGain();
+      audioMaster.gain.setValueAtTime(0.48, audioContext.currentTime);
+      audioMaster.connect(compressor);
+      compressor.connect(audioContext.destination);
+    }
+    return true;
+  };
+
+  // A restrained glass-like two-note chime: fixed tone, fixed level, no random samples or echo tails.
+  const playInterfaceSound = async () => {
+    try {
+      if (!feedbackEnabled || !ensureAudio()) return;
+      const nowMs = performance.now();
+      if (nowMs - lastSoundAt < 85) return;
+      lastSoundAt = nowMs;
+
+      if (audioContext.state === "suspended") await audioContext.resume();
+      if (!feedbackEnabled || audioContext.state !== "running") return;
+
+      stopCurrentVoice(0.035);
       const now = audioContext.currentTime;
-      const master = audioContext.createGain();
-      master.gain.setValueAtTime(0.92, now);
-      master.connect(audioContext.destination);
+      const voiceGain = audioContext.createGain();
+      voiceGain.gain.setValueAtTime(0.0001, now);
+      voiceGain.gain.exponentialRampToValueAtTime(0.24, now + 0.012);
+      voiceGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.31);
+      voiceGain.connect(audioMaster);
 
-      // Soft liquid/glass resonances: rounded onset, descending pitch, no sharp transient.
-      [[1180,590,0.24,0.145],[2360,1180,0.19,0.062],[3180,1760,0.13,0.026]].forEach(([from,to,duration,level]) => {
-        const tone=audioContext.createOscillator(), envelope=audioContext.createGain();
-        tone.type="sine";
-        tone.frequency.setValueAtTime(from,now);
-        tone.frequency.exponentialRampToValueAtTime(to,now+duration);
-        envelope.gain.setValueAtTime(0.0001,now);
-        envelope.gain.exponentialRampToValueAtTime(level,now+0.009);
-        envelope.gain.exponentialRampToValueAtTime(0.0001,now+duration+0.20);
-        tone.connect(envelope); envelope.connect(master);
-        tone.start(now); tone.stop(now+duration+0.14);
+      const notes = [
+        { frequency: 660, end: 588, level: 0.72 },
+        { frequency: 990, end: 882, level: 0.20 },
+        { frequency: 330, end: 330, level: 0.075 }
+      ];
+      const sources = [];
+      notes.forEach(note => {
+        const oscillator = audioContext.createOscillator();
+        const partialGain = audioContext.createGain();
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(note.frequency, now);
+        if (note.end !== note.frequency) {
+          oscillator.frequency.exponentialRampToValueAtTime(note.end, now + 0.22);
+        }
+        partialGain.gain.setValueAtTime(note.level, now);
+        oscillator.connect(partialGain);
+        partialGain.connect(voiceGain);
+        oscillator.start(now);
+        oscillator.stop(now + 0.34);
+        oscillator.onended = () => {
+          try { oscillator.disconnect(); partialGain.disconnect(); } catch (error) {}
+        };
+        sources.push(oscillator);
       });
-
-      // Quiet filtered water texture, kept well below the resonant tone.
-      const buffer=audioContext.createBuffer(1,Math.floor(audioContext.sampleRate*0.035),audioContext.sampleRate);
-      const samples=buffer.getChannelData(0);
-      for(let i=0;i<samples.length;i++) samples[i]=(Math.random()*2-1)*(1-i/samples.length);
-      const texture=audioContext.createBufferSource(), filter=audioContext.createBiquadFilter(), textureGain=audioContext.createGain();
-      filter.type="lowpass"; filter.frequency.setValueAtTime(1700,now);
-      textureGain.gain.setValueAtTime(0.0001,now);
-      textureGain.gain.linearRampToValueAtTime(0.002,now+0.004);
-      textureGain.gain.exponentialRampToValueAtTime(0.0001,now+0.045);
-      texture.buffer=buffer; texture.connect(filter); filter.connect(textureGain); textureGain.connect(master); texture.start(now);
-
-      // Three restrained reflections give the droplet a spacious, soft echo.
-      [[0.115,0.12],[0.255,0.065],[0.430,0.032]].forEach(([delayTime,level]) => {
-        const delay=audioContext.createDelay(0.6), reflection=audioContext.createGain();
-        delay.delayTime.setValueAtTime(delayTime,now);
-        reflection.gain.setValueAtTime(level,now);
-        master.connect(delay); delay.connect(reflection); reflection.connect(audioContext.destination);
-      });
-    } catch(error) {
+      currentVoice = { gain: voiceGain, sources };
+      sources[0].onended = () => {
+        sources.forEach(source => { try { source.disconnect(); } catch (error) {} });
+        try { voiceGain.disconnect(); } catch (error) {}
+        if (currentVoice && currentVoice.gain === voiceGain) currentVoice = null;
+      };
+    } catch (error) {
       // Audio is optional; unsupported or blocked audio must never interrupt the page.
     }
   };
