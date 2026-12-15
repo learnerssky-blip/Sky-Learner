@@ -233,10 +233,10 @@ button,.btn,.smallbtn,input,select,textarea,footer {
 }
 
 
-/* Keep the theme control clear of the mobile navigation menu */
+/* Keep the theme control beside, but separate from, the mobile menu */
 @media (max-width:800px) {
   #sky-theme-toggle {
-    top:calc(env(safe-area-inset-top, 0px) + 84px) !important;
-    right:12px !important;
+    top:calc(env(safe-area-inset-top, 0px) + 14px) !important;
+    right:64px !important;
   }
 }
