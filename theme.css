@@ -1,0 +1,53 @@
+/* SKY-LEARNER global theme system */
+:root[data-theme="light"]{
+ color-scheme:light;
+ --bg:#f4f6fa;--navy:#ffffff;--navy2:#edf1f7;--panel:#ffffff;--panel2:#f1f4f8;
+ --gold:#a87312;--gold2:#8b5c08;--ink:#17263a;--muted:#596b80;--line:#d5deea;
+ --green:#167a4a;--red:#b83242;
+}
+:root[data-theme="light"] body{background:var(--bg)!important;color:var(--ink)!important}
+:root[data-theme="light"] header{background:rgba(255,255,255,.94)!important;border-color:var(--line)!important;color:var(--ink)}
+:root[data-theme="light"] .hero{background:linear-gradient(125deg,#eef3fa,#e4ebf5)!important;color:var(--ink)}
+:root[data-theme="light"] .band,:root[data-theme="light"] #course-room{background:#eaf0f7!important;border-color:var(--line)!important}
+:root[data-theme="light"] .course,:root[data-theme="light"] .card,:root[data-theme="light"] .panel,
+:root[data-theme="light"] .practice-panel,:root[data-theme="light"] .lesson-list,:root[data-theme="light"] .lesson-content,
+:root[data-theme="light"] .side,:root[data-theme="light"] .lesson,:root[data-theme="light"] .quiz,
+:root[data-theme="light"] .chapter,:root[data-theme="light"] .option,:root[data-theme="light"] .auto-control,
+:root[data-theme="light"] .feedback,:root[data-theme="light"] .detail,:root[data-theme="light"] .detail-body,
+:root[data-theme="light"] .chapters button,:root[data-theme="light"] .callout,
+:root[data-theme="light"] .worked,:root[data-theme="light"] .notice,:root[data-theme="light"] .cta{
+ background:#fff!important;color:var(--ink)!important;border-color:var(--line)!important;box-shadow:0 5px 22px #243b5510
+}
+:root[data-theme="light"] .course p,:root[data-theme="light"] .card p,:root[data-theme="light"] .feature p,
+:root[data-theme="light"] .hero p,:root[data-theme="light"] .lesson p,:root[data-theme="light"] .lesson li,
+:root[data-theme="light"] .lesson-content p,:root[data-theme="light"] .lesson-content li,
+:root[data-theme="light"] .muted,:root[data-theme="light"] .hero-note,:root[data-theme="light"] .coordinates,
+:root[data-theme="light"] .course-foot,:root[data-theme="light"] .meta,:root[data-theme="light"] footer,
+:root[data-theme="light"] .links,:root[data-theme="light"] .chapter,:root[data-theme="light"] .option,
+:root[data-theme="light"] .brand small,:root[data-theme="light"] .brand-credit{color:var(--muted)!important}
+:root[data-theme="light"] h1,:root[data-theme="light"] h2,:root[data-theme="light"] h3,
+:root[data-theme="light"] h4,:root[data-theme="light"] b,:root[data-theme="light"] strong{color:var(--ink)}
+:root[data-theme="light"] .eyebrow,:root[data-theme="light"] .tag,:root[data-theme="light"] .live-score,
+:root[data-theme="light"] .lesson h3,:root[data-theme="light"] .lesson h4{color:var(--gold)!important}
+:root[data-theme="light"] .keypoint,:root[data-theme="light"] .callout{background:#fff8e8!important;color:#72500f!important;border-left-color:var(--gold)}
+:root[data-theme="light"] .answer,:root[data-theme="light"] .option,:root[data-theme="light"] .smallbtn,
+:root[data-theme="light"] .btn,:root[data-theme="light"] button,:root[data-theme="light"] .filter,
+:root[data-theme="light"] .search,:root[data-theme="light"] input,:root[data-theme="light"] select{
+ color:var(--ink);border-color:var(--line)
+}
+:root[data-theme="light"] .answer,:root[data-theme="light"] .option{background:#f3f6fa!important}
+:root[data-theme="light"] .smallbtn,:root[data-theme="light"] .btn.secondary,:root[data-theme="light"] .secondary,
+:root[data-theme="light"] .close{background:#fff!important;color:var(--ink)!important}
+:root[data-theme="light"] .btn.primary,:root[data-theme="light"] .primary,:root[data-theme="light"] .navbtn,
+:root[data-theme="light"] .btn:not(.secondary){background:#d9a63d!important;color:#172033!important}
+:root[data-theme="light"] .progress,:root[data-theme="light"] .progress-track{background:#dce4ee!important}
+:root[data-theme="light"] .flight-card{background:linear-gradient(145deg,#ffffff,#edf2f8)!important;border-color:#d5deea!important;box-shadow:0 20px 60px #243b5520}
+:root[data-theme="light"] .compass{background:radial-gradient(circle,#e8b95720,transparent 65%)}
+:root[data-theme="light"] .plane{color:#a87312}
+:root[data-theme="light"] .coordinates{border-color:var(--line)}
+:root[data-theme="light"] .hero:after{border-color:#a8731230;box-shadow:0 0 0 45px #a8731209,0 0 0 90px #a8731207}
+:root[data-theme="light"] footer{border-color:var(--line)!important}
+#sky-theme-toggle{position:fixed;right:16px;bottom:16px;z-index:9999;border:1px solid #e8b95788;border-radius:999px;padding:11px 16px;background:#102743;color:#f5f7fb;font:700 13px/1.2 system-ui,sans-serif;box-shadow:0 8px 28px #0003;cursor:pointer;display:flex;align-items:center;gap:8px}
+#sky-theme-toggle:hover{transform:translateY(-2px)}
+:root[data-theme="light"] #sky-theme-toggle{background:#fff;color:#17263a;border-color:#c9d4e2;box-shadow:0 8px 25px #243b5522}
+@media(prefers-reduced-motion:no-preference){#sky-theme-toggle{transition:transform .18s,background .18s}}
