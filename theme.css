@@ -287,10 +287,70 @@ button,.btn,.smallbtn,input,select,textarea,footer {
 }
 
 
-/* Unified control dock: a single layout prevents sound/theme controls overlapping. */
-#sky-controls.sky-controls {position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 14px)!important;right:18px!important;z-index:100000!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end!important;gap:9px!important;width:max-content!important;max-width:calc(100vw - 28px)!important;pointer-events:none!important}
-#sky-controls > button {position:relative!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;flex:0 0 auto!important;pointer-events:auto!important}
-#sky-controls #sky-theme-toggle {min-height:42px!important}
-#sky-controls #sky-sound-toggle {width:42px!important;min-width:42px!important;height:42px!important;min-height:42px!important}
-@media(max-width:800px){#sky-controls.sky-controls{right:68px!important;top:calc(env(safe-area-inset-top,0px) + 12px)!important;gap:7px!important}#sky-controls #sky-theme-toggle{min-height:40px!important;padding:8px 10px!important;font-size:11px!important}#sky-controls #sky-sound-toggle{width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important}}
-@media(max-width:380px){#sky-controls.sky-controls{right:60px!important;gap:5px!important}#sky-controls #sky-theme-toggle{padding:7px 8px!important;font-size:10px!important}}
+/* Original-size theme control with a compact sound toggle beside it. */
+#sky-controls.sky-controls {
+  position:fixed!important;
+  top:calc(env(safe-area-inset-top,0px) + 14px)!important;
+  right:18px!important;
+  z-index:100000!important;
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:8px!important;
+  width:max-content!important;
+  max-width:calc(100vw - 28px)!important;
+  pointer-events:none!important;
+}
+#sky-controls > button {
+  position:relative!important;
+  inset:auto!important;
+  top:auto!important;
+  right:auto!important;
+  bottom:auto!important;
+  left:auto!important;
+  flex:0 0 auto!important;
+  pointer-events:auto!important;
+}
+#sky-controls #sky-sound-toggle {
+  order:0!important;
+  width:28px!important;
+  min-width:28px!important;
+  height:28px!important;
+  min-height:28px!important;
+  padding:0!important;
+  border-radius:50%!important;
+}
+#sky-controls #sky-sound-toggle svg {width:13px!important;height:13px!important}
+#sky-controls #sky-theme-toggle {
+  order:1!important;
+  min-height:42px!important;
+  padding:9px 15px!important;
+  font-size:12px!important;
+}
+@media(max-width:800px) {
+  #sky-controls.sky-controls {
+    right:64px!important;
+    top:calc(env(safe-area-inset-top,0px) + 14px)!important;
+    gap:7px!important;
+  }
+  #sky-controls #sky-theme-toggle {
+    min-height:40px!important;
+    padding:8px 12px!important;
+    font-size:11px!important;
+  }
+  #sky-controls #sky-sound-toggle {
+    width:27px!important;
+    min-width:27px!important;
+    height:27px!important;
+    min-height:27px!important;
+  }
+  #sky-controls #sky-sound-toggle svg {width:13px!important;height:13px!important}
+}
+@media(max-width:380px) {
+  #sky-controls.sky-controls {right:60px!important;gap:5px!important}
+  #sky-controls #sky-theme-toggle {padding:7px 9px!important;font-size:10px!important}
+  #sky-controls #sky-sound-toggle {
+    width:26px!important;min-width:26px!important;height:26px!important;min-height:26px!important;
+  }
+}
