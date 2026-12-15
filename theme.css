@@ -231,3 +231,12 @@ button,.btn,.smallbtn,input,select,textarea,footer {
     gap:7px !important;
   }
 }
+
+
+/* Keep the theme control clear of the mobile navigation menu */
+@media (max-width:800px) {
+  #sky-theme-toggle {
+    top:calc(env(safe-area-inset-top, 0px) + 84px) !important;
+    right:12px !important;
+  }
+}
