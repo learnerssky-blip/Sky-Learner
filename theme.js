@@ -12,6 +12,18 @@
     saved = localStorage.getItem(key) || "dark";
   } catch (error) {}
 
+  const getControls = () => {
+    let controls = document.getElementById("sky-controls");
+    if (!controls) {
+      controls = document.createElement("div");
+      controls.id = "sky-controls";
+      controls.className = "sky-controls";
+      controls.setAttribute("aria-label", "Display and sound controls");
+      document.body.appendChild(controls);
+    }
+    return controls;
+  };
+
   const apply = (theme) => {
     const selected = theme === "light" ? "light" : "dark";
     root.setAttribute("data-theme", selected);
@@ -46,7 +58,7 @@
       } catch (error) {}
     });
 
-    document.body.appendChild(button);
+    getControls().appendChild(button);
     apply(root.getAttribute("data-theme") || "dark");
   };
 
@@ -91,18 +103,18 @@
       if (audioContext.state === "suspended") audioContext.resume();
       const now = audioContext.currentTime;
       const master = audioContext.createGain();
-      master.gain.setValueAtTime(0.72, now);
+      master.gain.setValueAtTime(0.92, now);
       master.connect(audioContext.destination);
 
       // Soft liquid/glass resonances: rounded onset, descending pitch, no sharp transient.
-      [[920,410,0.20,0.030],[1380,640,0.15,0.014]].forEach(([from,to,duration,level]) => {
+      [[1180,590,0.24,0.145],[2360,1180,0.19,0.062],[3180,1760,0.13,0.026]].forEach(([from,to,duration,level]) => {
         const tone=audioContext.createOscillator(), envelope=audioContext.createGain();
         tone.type="sine";
         tone.frequency.setValueAtTime(from,now);
         tone.frequency.exponentialRampToValueAtTime(to,now+duration);
         envelope.gain.setValueAtTime(0.0001,now);
-        envelope.gain.exponentialRampToValueAtTime(level,now+0.012);
-        envelope.gain.exponentialRampToValueAtTime(0.0001,now+duration+0.12);
+        envelope.gain.exponentialRampToValueAtTime(level,now+0.009);
+        envelope.gain.exponentialRampToValueAtTime(0.0001,now+duration+0.20);
         tone.connect(envelope); envelope.connect(master);
         tone.start(now); tone.stop(now+duration+0.14);
       });
@@ -114,12 +126,12 @@
       const texture=audioContext.createBufferSource(), filter=audioContext.createBiquadFilter(), textureGain=audioContext.createGain();
       filter.type="lowpass"; filter.frequency.setValueAtTime(1700,now);
       textureGain.gain.setValueAtTime(0.0001,now);
-      textureGain.gain.linearRampToValueAtTime(0.006,now+0.004);
+      textureGain.gain.linearRampToValueAtTime(0.002,now+0.004);
       textureGain.gain.exponentialRampToValueAtTime(0.0001,now+0.045);
       texture.buffer=buffer; texture.connect(filter); filter.connect(textureGain); textureGain.connect(master); texture.start(now);
 
       // Three restrained reflections give the droplet a spacious, soft echo.
-      [[0.105,0.17],[0.235,0.095],[0.405,0.045]].forEach(([delayTime,level]) => {
+      [[0.115,0.12],[0.255,0.065],[0.430,0.032]].forEach(([delayTime,level]) => {
         const delay=audioContext.createDelay(0.6), reflection=audioContext.createGain();
         delay.delayTime.setValueAtTime(delayTime,now);
         reflection.gain.setValueAtTime(level,now);
@@ -142,7 +154,7 @@
         localStorage.setItem(feedbackKey, feedbackEnabled ? "on" : "off");
       } catch (error) {}
     });
-    document.body.appendChild(button);
+    getControls().appendChild(button);
     updateFeedbackButton();
   };
 
