@@ -10,12 +10,15 @@ An independent aviation learning platform for aspiring pilots, beginning with DG
 - SPL and supplementary pilot-foundation resources.
 - Searchable/filterable course catalogue.
 - Introductory module reader and local lesson-completion progress.
-- Sample subject knowledge checks.
+- Chapter-wise question banks with shuffled practice, explanations, scoring and saved chapter accuracy.
+- Air Regulations: 941 original practice questions across 23 chapter banks.
+- Air Navigation: 1,170 original practice questions across 30 chapter banks, plus a separate 20-question mid-course checkpoint.
+- Meteorology chapter lessons and question-bank resources.
 - Homepage sample quiz and randomised five-question mock.
 
 ## Development status and planned work
-This is an actively developed project, not yet a completed DGCA course platform. The current lessons are introductory learning aids and the sample question banks are demonstrations. Planned next milestones include:
-1. Expand each subject into a syllabus-mapped, technically reviewed course with diagrams, worked examples and chapter-level explanations.
+SKY-LEARNER is an actively developed independent learning platform. Air Regulations currently provides 23 chapter-aligned lessons and 941 original practice questions. Air Navigation provides a 30-chapter study path with 1,170 original chapter-bank questions and a separate 20-question mid-course checkpoint. Meteorology learning and practice resources are also available. Other subjects and advanced platform features remain in development. Questions and lessons are independently authored study aids, not official DGCA papers or reproduced textbook content. Planned next milestones include:
+1. Continue technical review and expand remaining subjects with syllabus-mapped lessons, diagrams, worked examples and chapter-level explanations.
 2. Build original, reviewed question banks with explanations, difficulty tags and topic filters.
 3. Add configurable mock exams, timed mode, scoring, answer review and performance analytics.
 4. Add secure student accounts, cloud-saved progress and a student dashboard using a real backend.
