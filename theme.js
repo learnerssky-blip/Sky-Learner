@@ -123,7 +123,7 @@
       compressor.attack.setValueAtTime(0.004, audioContext.currentTime);
       compressor.release.setValueAtTime(0.16, audioContext.currentTime);
       audioMaster = audioContext.createGain();
-      audioMaster.gain.setValueAtTime(0.48, audioContext.currentTime);
+      audioMaster.gain.setValueAtTime(0.60, audioContext.currentTime);
       audioMaster.connect(compressor);
       compressor.connect(audioContext.destination);
     }
