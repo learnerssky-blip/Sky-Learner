@@ -246,7 +246,7 @@ button,.btn,.smallbtn,input,select,textarea,footer {
 #sky-sound-toggle {
   position:fixed !important;
   top:calc(env(safe-area-inset-top, 0px) + 14px) !important;
-  right:146px !important;
+  right:166px !important;
   z-index:99999 !important;
   width:42px !important;
   min-width:42px !important;
@@ -279,7 +279,7 @@ button,.btn,.smallbtn,input,select,textarea,footer {
 @media(max-width:800px) {
   #sky-sound-toggle {
     top:calc(env(safe-area-inset-top, 0px) + 14px) !important;
-    right:182px !important;
+    right:202px !important;
   }
 }
 @media(prefers-reduced-motion:reduce) {
